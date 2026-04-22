@@ -20,18 +20,19 @@ export const useAuthStore = defineStore('auth', () => {
   const isAuthenticated = computed(() => !!token.value)
 
   async function login(email: string, password: string) {
-    const { data, error } = await useApi<LoginResponse>('/login', {
-      immediate: false,
-    }).post({ email, password }).json()
+  const { data, error } = await useApi<LoginResponse>('/login').post(
+    { email, password },
+    'json'
+  ).json()
 
-    if (error.value) throw new Error('Credenciales incorrectas')
+  if (error.value) throw new Error('Credenciales incorrectas')
 
-    token.value = data.value!.token
-    user.value  = data.value!.user
+  token.value = data.value!.token
+  user.value  = data.value!.user
 
-    localStorage.setItem('vmb_token', data.value!.token)
-    localStorage.setItem('vmb_user', JSON.stringify(data.value!.user))
-  }
+  localStorage.setItem('vmb_token', data.value!.token)
+  localStorage.setItem('vmb_user', JSON.stringify(data.value!.user))
+}
 
   async function logout() {
     await useApi('/logout', { immediate: false }).post()
